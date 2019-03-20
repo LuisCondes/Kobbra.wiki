@@ -10,29 +10,41 @@ Theres two kinds of messages:
 The messages are byte based over TCP/IP and encoded in UTF-8 (not ascii, contrary to popular belief). If you wish to fully understand this part, please head to crypto first, as it will help reading the examples provided.
 
 **Sample atomic message**
+
 `@@BCN`
+
 Each message is prepended by a three byte length register encrypted in FLB64 (explained later). In this case this is an atomic request so it has two bytes with the command id `CN` also encrypted in FLB64.
 
 **Sample mono string message**
+
 `@@K@j@FasdasdH`
+
 In this case a single string was provided. This message has len `@@K` and the command id is `@j`. From this point comes a string and you know this because you already parsed the command id and indentified the structure. The message includes then the length of the string encrypted in FLB64: `@F` or literally 6. The final H is discarded. Careful with the encoding now. If the string had something like this: `ásdásd` both 'á' gliphs would take two bytes in UTF-8 instead of one byte in 'a' but the string length would still read as `@F` because there are still 6 chars there and the chars vs byte count would not match. A conversion from byte to UTF-8 is mandatory before parsing string messages.
 _Note: Messages fly clear from/to the server. Not very secure these days._
 
 **Sample atomic response**
+
 `DU\0x01`
+
 Without length header, starting with a FLB64 encrypted command id and ended with a byte with a value of 1. The value of 1 ends the message, gives turn to client to speak.
 
 **Sample mono string response**
+
 `@aLogin incorrect\0x01`
+
 With the command id `@a`, ended with the 1 byte. Contains the string without length, it is assumed by the length of the buffer minus the header and the end of message (3 bytes). Some string fields require termination with a byte of value 2. 
 
 ### Data sets
 Ok now it gets tricky. There are commands with a data set. A data set is a dictionary of sorts. The dictioary has keys and those keyvalue pairs can be sent in different TCP/IP messages, so it can arrive out of order.
 
 **Sample DataSet Response**
+
 `DAQBIIJHKHPAHQA\0x02RAHSAIPB\0x02QBH\0x01`
+
 Ok ok, i'll split it up a bit:
+
 `DA QB II JH KH PAH QA\0x02 RAH SAI PB\0x02 QBH \0x01`
+
 The command id is `DA` but then a myriad of things come behind. The first to come is a VL64 (refer to the crypto part) encrypted specifing the amount of key/value pairs. QB in VL64 is 9 so 9 are the fields comming:
 * `II` is the first value pair. Has a VL64 ID of I: 1. It is a bool with a value of VL64 I: 1: True.
 * `JH` is the second value pair. Has a VL64 ID of J: 2. Its also a bool with a value of VL64 H: 0: False.
