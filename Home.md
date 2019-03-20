@@ -8,6 +8,8 @@ Macromedia shockwave won the plugin popularity fight and even Sulake integrated 
 
 Eventually they abandoned the FUSE Light language on the server, but the clients still talked in FUSE Light until Shockwave was finally ditched for Flash and HTML5 in newer versions of their products.
 
+Table of contents:
+* [Message Structure](https://github.com/LuisCondes/Kobbra/wiki/Message-Structure)
 
 
 
