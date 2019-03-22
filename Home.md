@@ -1,12 +1,12 @@
 ### Welcome to the Kobbra wiki! 
-In here I'll try to put up as much as I can gather of information about the V14-V26 FUSE Light so this wiki can serve as support for more complex or comprehensive projects.
+In here I'll try to put up as much as I can gather of information about the V14-V26 FUSE protocol so this wiki can serve as support for more complex or comprehensive projects.
 
 ## Introduction
-First I would like to introduce you to the finnish company Sulake founded in Helsinki, Finland at 2000. They did mess with something like an open source java aimed at web content and rivalizing Macromedia's Shockwave. The main difference being FUSE Light worked in all operating systems while shockwave did only work in MacOS and Windows. 
+First I would like to introduce you to the finnish company Sulake founded at Helsinki, Finland in 2000. They did mess with java (J2SE 1.2 at the time) and developed something like an open source java server aimed at virtual space web contents with Macromedia's Shockwave clients. They called the server FUSE. The FUSE server worked in all operating systems while shockwave server did only work in MacOS and Windows. 
 
-Macromedia shockwave won the plugin popularity fight and even Sulake integrated shockwave in their own projects: with a twist. What they did is to translate shockwave function calls into FUSE Light calls and their projects still worked with FUSE Light clients but also Shockwave clients with the fuse translator. Clever points for them.
+Due to NPapi plugins seen as a potential threat to the world (executing remote bytecode on machines via web, no restrictions) and browsers quickly moving on to sandboxed techs like flash or html5 instead, shockwave died. Sulake eventually abandoned the FUSE server on the migration of their products to Flash and HTML5. Some remnants are still there, but minimal.
 
-Eventually they abandoned the FUSE Light language on the server, but the clients still talked in FUSE Light until Shockwave was finally ditched for Flash and HTML5 in newer versions of their products.
+This project seeks to reenact an open source, python based, FUSE compatible server. 
 
 ### Table of contents:
 * [Message Structure](https://github.com/LuisCondes/Kobbra/wiki/Message-Structure)
