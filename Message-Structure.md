@@ -19,6 +19,11 @@ Each message is prepended by a three byte length register encrypted in FB64 (ref
 
 `@@K@j@FasdasdH`
 
+Decomposition:
+Packet length: `@@K`
+Command Id: `@j`
+String: `@Fasdasd` 
+
 In this case a single string was provided. This message has len `@@K` and the command id is `@j`. After knowing the ID, you can refer to the command spec to understand what format is this message in. In this case, there is a text field. The message includes then the length of the string encrypted in FB64: `@F` or literally 6. The final H is discarded. Careful with the encoding now. If the string had something like this: `ásdásd` both 'á' gliphs would take two bytes in UTF-8 instead of one byte in 'a' but the string length would still read as `@F` because there are still 6 chars there and the chars vs byte count would not match. A conversion from byte to UTF-8 is mandatory before parsing string messages.
 
 _Note: Messages fly clear from/to the server due to limitations in shockwave. You can activate a sort of text crypto to shadow the channel. Not very secure these days, i warn you._
