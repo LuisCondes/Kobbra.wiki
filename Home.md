@@ -9,7 +9,9 @@ Due to NPapi plugins seen as a potential threat to the world (executing remote b
 This project seeks to reenact an open source, python based, FUSE compatible server. 
 
 ### Table of contents:
+* [Cryptography](https://github.com/LuisCondes/Kobbra/wiki/Cryptography)
 * [Message Structure](https://github.com/LuisCondes/Kobbra/wiki/Message-Structure)
+* Message Specs
 
 
 
