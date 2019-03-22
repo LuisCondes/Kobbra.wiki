@@ -36,7 +36,7 @@ Without length header, starting with a FLB64 encrypted command id and ended with
 With the command id `@a`, ended with the 1 byte. Contains the string without length, it is assumed by the length of the buffer minus the header and the end of message (3 bytes). Some string fields require termination with a byte of value 2. 
 
 ### Data sets
-Ok now it gets tricky. There are commands with a data set. A data set is a dictionary of sorts. The dictioary has keys and those keyvalue pairs can be sent in different TCP/IP messages, so it can arrive out of order.
+Ok now it gets tricky. There are commands with a data set. A data set is a dictionary of sorts. The dictionary has keyvalue pairs where the keys are numeric but the values can be numeric, boolean or string.
 
 **Sample DataSet Response**
 
