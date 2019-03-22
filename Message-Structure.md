@@ -9,13 +9,13 @@ Theres two kinds of messages:
 ### Structure of messages
 The messages are byte based over TCP/IP and encoded in UTF-8 (not ascii, contrary to popular belief). If you wish to fully understand this part, please head to crypto first, as it will help reading the examples provided.
 
-**Sample atomic message**
+**Sample atomic request**
 
 `@@BCN`
 
 Each message is prepended by a three byte length register encrypted in FLB64 (refer to the crypto section). In this case this is an atomic request so it has two bytes with the command id `CN` also encrypted in FLB64.
 
-**Sample mono string message**
+**Sample mono string request**
 
 `@@K@j@FasdasdH`
 
