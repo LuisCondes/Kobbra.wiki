@@ -7,13 +7,13 @@ Theres two kinds of messages:
 * Info commands: They convey information. Usually data. They can consist of just one variable or can contain a data set. More info on data sets later. In most occasions, the client needs data from the server and is served this way.
 
 ### Structure of messages
-The messages are byte based over TCP/IP and encoded in UTF-8 (not ascii, contrary to popular belief). If you wish to fully understand this part, please head to crypto first, as it will help reading the examples provided.
+The messages are byte based over TCP/IP and encoded in UTF-8 (not ascii, contrary to popular belief). If you wish to fully understand this part, please head to [Cryptography](https://github.com/LuisCondes/Kobbra/wiki/Cryptography#tldr) first, as it will help reading the examples provided.
 
 **Sample atomic request**
 
 `@@BCN`
 
-Each message is prepended by a three byte length register encrypted in FB64 (refer to the crypto section). In this case this is an atomic request so it has two bytes with the command id `CN` also encrypted in FB64.
+Each message is prepended by a three byte length register encrypted in FB64 (refer to [Cryptography](https://github.com/LuisCondes/Kobbra/wiki/Cryptography#tldr)). In this case this is an atomic request so it has two bytes with the command id `CN` also encrypted in FB64.
 
 **Sample mono string request**
 
@@ -54,7 +54,7 @@ Ok ok, i'll split it up a bit:
 
 `DA QB II JH KH PAH QA\0x02 RAH SAI PB\0x02 QBH \0x01`
 
-The command id is `DA` but then a myriad of things come behind. The first to come is a VL64 (refer to the crypto part) encrypted specifing the amount of key/value pairs. QB in VL64 is 9 so 9 are the fields comming:
+The command id is `DA` but then a myriad of things come behind. The first to come is a VL64 (refer to [Cryptography](https://github.com/LuisCondes/Kobbra/wiki/Cryptography#tldr)) encrypted specifing the amount of key/value pairs. QB in VL64 is 9 so 9 are the fields comming:
 * `II` is the first value pair. Has a VL64 ID of I: 1. It is a bool with a value of VL64 I: 1: True.
 * `JH` is the second value pair. Has a VL64 ID of J: 2. Its also a bool with a value of VL64 H: 0: False.
 * `KH` is the third value pair, also bool: 3, False.
