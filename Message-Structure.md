@@ -13,7 +13,7 @@ The messages are byte based over TCP/IP and encoded in UTF-8 (not ascii, contrar
 
 `@@BCN`
 
-Each message is prepended by a three byte length register encrypted in FB64 (refer to [Cryptography](https://github.com/LuisCondes/Kobbra/wiki/Cryptography#tldr)). In this case this is an atomic request so it has two bytes with the command id `CN` also encrypted in FB64.
+Each message is prepended by a three byte length register encrypted in FB64. In this case this is an atomic request so it has two bytes with the command id `CN` also encrypted in FB64.
 
 **Sample mono string request**
 
