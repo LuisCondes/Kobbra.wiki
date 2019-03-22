@@ -1,4 +1,4 @@
-What a legacy Shockwave client with a FUSE Light translation layer uses its not really a protocol, but a series of FUSE Light command and info calls over a TCP/IP socket. Each project has a list of assigned command id's to work with and both client and server knew them. 
+A Shockwave client with a FUSE server uses a series of FUSE command and info calls over a TCP/IP socket. Each project has a list of assigned command id's to work with and both client and server knew them. 
 
 When some client make a request with an specific ID, the server generates a response with another specific ID the client undestood as the appropiate answer for the question. Each request is blocking, so if a response to the client is made with an unmatching command ID, the client most likely will ignore it and it will be waiting until the proper message is sent.
 
@@ -13,14 +13,15 @@ The messages are byte based over TCP/IP and encoded in UTF-8 (not ascii, contrar
 
 `@@BCN`
 
-Each message is prepended by a three byte length register encrypted in FLB64 (explained later). In this case this is an atomic request so it has two bytes with the command id `CN` also encrypted in FLB64.
+Each message is prepended by a three byte length register encrypted in FLB64 (refer to the crypto section). In this case this is an atomic request so it has two bytes with the command id `CN` also encrypted in FLB64.
 
 **Sample mono string message**
 
 `@@K@j@FasdasdH`
 
-In this case a single string was provided. This message has len `@@K` and the command id is `@j`. From this point comes a string and you know this because you already parsed the command id and indentified the structure. The message includes then the length of the string encrypted in FLB64: `@F` or literally 6. The final H is discarded. Careful with the encoding now. If the string had something like this: `ásdásd` both 'á' gliphs would take two bytes in UTF-8 instead of one byte in 'a' but the string length would still read as `@F` because there are still 6 chars there and the chars vs byte count would not match. A conversion from byte to UTF-8 is mandatory before parsing string messages.
-_Note: Messages fly clear from/to the server. Not very secure these days._
+In this case a single string was provided. This message has len `@@K` and the command id is `@j`. After knowing the ID, you can refer to the command spec to understand what format is this message in. In this case, there is a text field. The message includes then the length of the string encrypted in FLB64: `@F` or literally 6. The final H is discarded. Careful with the encoding now. If the string had something like this: `ásdásd` both 'á' gliphs would take two bytes in UTF-8 instead of one byte in 'a' but the string length would still read as `@F` because there are still 6 chars there and the chars vs byte count would not match. A conversion from byte to UTF-8 is mandatory before parsing string messages.
+
+_Note: Messages fly clear from/to the server due to limitations in shockwave. You can activate a sort of text crypto to shadow the channel. Not very secure these days, i warn you._
 
 **Sample atomic response**
 
