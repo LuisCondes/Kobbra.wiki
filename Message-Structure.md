@@ -13,13 +13,13 @@ The messages are byte based over TCP/IP and encoded in UTF-8 (not ascii, contrar
 
 `@@BCN`
 
-Each message is prepended by a three byte length register encrypted in FLB64 (refer to the crypto section). In this case this is an atomic request so it has two bytes with the command id `CN` also encrypted in FLB64.
+Each message is prepended by a three byte length register encrypted in FB64 (refer to the crypto section). In this case this is an atomic request so it has two bytes with the command id `CN` also encrypted in FB64.
 
 **Sample mono string request**
 
 `@@K@j@FasdasdH`
 
-In this case a single string was provided. This message has len `@@K` and the command id is `@j`. After knowing the ID, you can refer to the command spec to understand what format is this message in. In this case, there is a text field. The message includes then the length of the string encrypted in FLB64: `@F` or literally 6. The final H is discarded. Careful with the encoding now. If the string had something like this: `ásdásd` both 'á' gliphs would take two bytes in UTF-8 instead of one byte in 'a' but the string length would still read as `@F` because there are still 6 chars there and the chars vs byte count would not match. A conversion from byte to UTF-8 is mandatory before parsing string messages.
+In this case a single string was provided. This message has len `@@K` and the command id is `@j`. After knowing the ID, you can refer to the command spec to understand what format is this message in. In this case, there is a text field. The message includes then the length of the string encrypted in FB64: `@F` or literally 6. The final H is discarded. Careful with the encoding now. If the string had something like this: `ásdásd` both 'á' gliphs would take two bytes in UTF-8 instead of one byte in 'a' but the string length would still read as `@F` because there are still 6 chars there and the chars vs byte count would not match. A conversion from byte to UTF-8 is mandatory before parsing string messages.
 
 _Note: Messages fly clear from/to the server due to limitations in shockwave. You can activate a sort of text crypto to shadow the channel. Not very secure these days, i warn you._
 
@@ -27,7 +27,7 @@ _Note: Messages fly clear from/to the server due to limitations in shockwave. Yo
 
 `DU\0x01`
 
-Without length header, starting with a FLB64 encrypted command id and ended with a byte with a value of 1. The value of 1 ends the message, gives turn to client to speak.
+Without length header, starting with a FB64 encrypted command id and ended with a byte with a value of 1. The value of 1 ends the message, gives turn to client to speak.
 
 **Sample mono string response**
 
