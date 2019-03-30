@@ -19,6 +19,7 @@ Where `l` represents the length in bytes of the result, `i` each byte to calcula
 2. Shift n (0) an amount of k (0) times to the rigth. (0)
 3. Mask the 0 with 63. (0)
 4. Add 64 to 0. 64 => `@`
+
 And that's correct! 0 is `@` in FB64. For completeness sake I'll demonstrate with n = 10, l = 2 now:
 1. length = 2, i = 0 => (2 - 1) * 6 = 6 = k
 2. Shift n (10) k (6) times right: 0
@@ -29,6 +30,7 @@ And that's correct! 0 is `@` in FB64. For completeness sake I'll demonstrate wit
 7. Mask the 10 with 63: 10
 8. Add 64 to 10. 74 => `J`
 9. Append results in step 4 and 8: `@J`
+
 In this case we asked for a 2 byte result and got `@J` => (0)(10) as a result, the left `@` tells us a single byte would have sufficed in this case for just `J` as a result.
 The pseudocode for the enconding then, would be:
 
