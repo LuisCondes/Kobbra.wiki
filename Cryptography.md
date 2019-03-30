@@ -41,7 +41,7 @@ Encode FUSE B64 (integer n, integer l):
     string result
     for i = 0, i < l, i = i + 1:
         k = (l - (i + 1)) * 6
-        c = 64 + ((number >> k) & 63)
+        c = 64 + ((n >> k) & 63)
         append c as utf8 to result
     return result
 ```
