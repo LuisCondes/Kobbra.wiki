@@ -11,9 +11,8 @@ FUSE server uses three kinds of "security" layers:
 ### Encoding
 The main operation on encoding FUSE B64 is the following one:
 
-`k = (l - i + 1) * 6`
-
-`c = 64 + ((n >> k) & 63)`
+```k = (l - i + 1) * 6
+c = 64 + ((n >> k) & 63)```
 
 Where `l` represents the length in bytes of the result, `i` each byte to calculate, `n` the source and `c` the cipher. The cipher is represented as a UTF8 char. Enconding of n = 0 would be then:
 1. length = 1, i = 0 => (1 - 1) * 6 = 0 = k
@@ -35,18 +34,12 @@ And that's correct! 0 is `@` in FB64. For completeness sake I'll demonstrate wit
 In this case we asked for a 2 byte result and got `@J` => (0)(10) as a result, the left `@` tells us a single byte would have sufficed in this case for just `J` as a result.
 The pseudocode for the enconding then, would be:
 
-`Encode FUSE B64 (integer n, integer l):`
-
-`    string result`
-
-`    for i = 0, i < l, i = i + 1:`
-
-`        k = (l - (i + 1)) * 6`
-
-`        c = 64 + ((number >> k) & 63)`
-
-`        append c as utf8 to result`
-
-`    return result`
+```Encode FUSE B64 (integer n, integer l):
+    string result
+    for i = 0, i < l, i = i + 1:
+        k = (l - (i + 1)) * 6
+        c = 64 + ((number >> k) & 63)
+        append c as utf8 to result
+    return result```
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
