@@ -34,7 +34,7 @@ And that's correct! 0 is `@` in FB64. For completeness sake I'll demonstrate wit
 9. Append results in step 4 and 8: `@J`
 
 In this case we asked for a 2 byte result and got `@J` => (0)(10) as a result, the left `@` tells us a single byte would have sufficed in this case for just `J` as a result.
-The pseudocode for the enconding then, would be:
+The pseudocode for the encoding then, would be:
 
 ```
 Encode FUSE B64 (integer n, integer l):
@@ -46,4 +46,6 @@ Encode FUSE B64 (integer n, integer l):
     return result
 ```
 
+### Decoding
+WIP
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
