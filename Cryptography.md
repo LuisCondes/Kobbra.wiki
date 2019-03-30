@@ -18,7 +18,7 @@ c = 64 + ((n >> k) & 63)
 
 Where `l` represents the length in bytes of the result, `i` each byte to calculate, `n` the source and `c` the cipher. The cipher is represented as a UTF8 char. Enconding of n = 0 would be then:
 1. length = 1, i = 0 => (1 - 1) * 6 = 0 = k
-2. Shift n (0) an amount of k (0) times to the rigth. (0)
+2. Shift n (0) an amount of k (0) times to the right. (0)
 3. Mask the 0 with 63. (0)
 4. Add 64 to 0. 64 => `@`
 
@@ -28,7 +28,7 @@ And that's correct! 0 is `@` in FB64. For completeness sake I'll demonstrate wit
 3. Mask the 0 with 63. (0)
 4. Add 64 to 0. 64 => `@`
 5. length = 2, i = 1 => (2 - 2) * 6 = 0 = k
-6. Shift n (10) k (0) times rigth: 10
+6. Shift n (10) k (0) times right: 10
 7. Mask the 10 with 63: 10
 8. Add 64 to 10. 74 => `J`
 9. Append results in step 4 and 8: `@J`
