@@ -9,7 +9,7 @@ FUSE server uses three kinds of "security" layers:
 
 ## The FUSE Base64
 ### Encoding
-The main operation on encoding FUSE B64 is the following one:
+The encoding operation for FUSE B64 is the following one:
 
 ```
 k = (l - i + 1) * 6
@@ -47,5 +47,43 @@ Encode FUSE B64 (integer n, integer l):
 ```
 
 ### Decoding
-WIP
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
+The decoding operation for FUSE B64 is the following one:
+
+```
+x = c - 64
+n = x * 64^m
+```
+Where `c` is a cyphered byte and `m` its position in the order of magnitude (0 for units, 1 for tens, 2 for cents...).The cipher is represented as a UTF8 char. Decoding of c = 'A',  m = 0 would be then:
+1. x = 65 - 64 = 1
+2. n = 1 * 64^0 = 1 * 1 = 1
+
+And that's correct. `A` represents 1 in FB64. But what if that very same A was the second char in the string as in `A@`? Then we run the equation again, this time with c = 'A', m = 1:
+1. x = 65 - 64 = 1
+2. n = 1 * 64^1 = 1 * 64 = 64
+
+And that's also correct. It also makes sense because it is a base 64 domain, so the "10", the `A@` is actually the base of the domain: 64.
+
+Now it gets a little dark; the Macromedia director engine was specifically built on Apple computers using [RISC PowerPC](https://en.wikipedia.org/wiki/PowerPC) processors (from 1994 until 2006) the Macromedia director files speak instructions as the RISC processors did: big-endian. All Intel processors and humans use the little-endian as a way to write a number (Example: 123 has its rightmost glyph representing the lowest quantity). 
+For us this means a reversal of the cyphered data if we plan to increment over the `m` parameter. Then there is two ways to implement this pseudocode:
+1. Reverse the list, increment m:
+
+```
+Decode FUSE B64 (string ctext):
+    string rev = reverse(ctext)
+    integer result = 0
+    for m = 0, m < length(rev), m = m + 1:
+        x = integer(rev[m]) - 64
+        result = result + x * 64^m
+    return result
+```
+2. Decrement m, resolve index:
+
+```
+Decode FUSE B64 (string ctext):
+    integer result = 0
+    for m = length(ctext), m >= 0, m = m - 1:
+        integer i = length(ctext) - m 
+        x = integer(ctext[i]) - 64
+        result = result + x * 64^m
+    return result
+```
