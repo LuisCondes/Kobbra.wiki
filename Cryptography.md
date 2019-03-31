@@ -7,6 +7,9 @@ FUSE server uses three kinds of "security" layers:
 2. VL64. Its a signed, text transform into numbers and back. Has `H` as 0 and starts counting there (`I` is 1, `J` is 2) . Has a special way to tell if the number is signed. It is used for booleans, too.
 3. A text translation. It is used to encrypt the messages to the server when encryption is on. [WIP]
 
+**Links of interest**
+[UTF-8 Table](https://www.utf8-chartable.de/unicode-utf8-table.pl?utf8=dec)
+
 ## The FUSE Base64
 ### Encoding
 The encoding operation for FUSE B64 is the following one:
