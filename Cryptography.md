@@ -8,7 +8,8 @@ FUSE server uses three kinds of "security" layers:
 3. A text translation. It is used to encrypt the messages to the server when encryption is on. [WIP]
 
 **Links of interest**
-[UTF-8 Table](https://www.utf8-chartable.de/unicode-utf8-table.pl?utf8=dec)
+
+- [UTF-8 Table](https://www.utf8-chartable.de/unicode-utf8-table.pl?utf8=dec)
 
 ## The FUSE Base64
 ### Encoding
