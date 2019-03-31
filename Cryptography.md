@@ -68,6 +68,7 @@ And that's correct. `A` represents 1 in FB64. But what if that very same A was t
 And that's also correct. It also makes sense because it is a base 64 domain, so the "10", the `A@` is actually the base of the domain: 64.
 
 Now it gets a little dark; the Macromedia director engine was specifically built on Apple computers using [RISC PowerPC](https://en.wikipedia.org/wiki/PowerPC) processors (from 1994 until 2006) the Macromedia director files speak instructions as the RISC processors did: big-endian. All Intel processors and humans use the little-endian as a way to write a number (Example: 123 has its rightmost glyph representing the lowest quantity). 
+
 For us this means a reversal of the cyphered data if we plan to increment over the `m` parameter. Then there is two ways to implement this pseudocode:
 1. Reverse the list, increment m:
 
