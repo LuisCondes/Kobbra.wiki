@@ -6,12 +6,7 @@ First I would like to introduce you to the finnish company Sulake founded at Hel
 
 Due to NPapi plugins seen as a potential threat to the world (executing remote bytecode on machines via web, no restrictions) and browsers quickly moving on to sandboxed techs like flash or html5 instead, shockwave died. Sulake eventually abandoned the FUSE server on the migration of their products to Flash and HTML5. Some remnants are still there, but minimal.
 
-This project seeks to reenact an open source, python based, FUSE compatible server. 
-
-### Table of contents:
-* [Cryptography](https://github.com/LuisCondes/Kobbra/wiki/Cryptography)
-* [Message Structure](https://github.com/LuisCondes/Kobbra/wiki/Message-Structure)
-* Message Specs
+This project seeks to reenact an open source, python based, FUSE compatible server.
 
 
 
