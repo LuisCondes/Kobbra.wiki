@@ -16,7 +16,7 @@ FUSE server uses three kinds of "security" layers:
 The encoding operation for FUSE B64 is the following one:
 
 ```
-k = (l - i + 1) * 6
+k = (l - (i + 1)) * 6
 c = 64 + ((n >> k) & 63)
 ```
 
